@@ -14,9 +14,9 @@ export interface NavItem {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { id: "foundation", label: "Foundation", href: "/foundation" },
-  { id: "ops", label: "Ops" },
-  { id: "workforce", label: "Workforce" },
-  { id: "platforms", label: "Platforms" },
+  { id: "ops", label: "Ops", href: "/#ops" },
+  { id: "workforce", label: "Workforce", href: "/#workforce" },
+  { id: "platforms", label: "Platforms", href: "/#platforms" },
 ] as const;
 
 export const NAV_CONTACT = { id: "contact", label: "Contact", href: "/contact" } as const;
