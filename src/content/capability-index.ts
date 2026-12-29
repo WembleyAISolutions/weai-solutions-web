@@ -1,7 +1,7 @@
 /**
  * The Capability Index: twelve lines, their branches and the letters of each. The master
- * copy is the classification of the production line; this page repeats it. Proposal until
- * the Owner has confirmed the branches.
+ * copy is the classification of the production line; this page repeats it. Set by the Owner on
+ * 29 December 2026: no code is ever changed, removed or used again. New ones are added.
  */
 export interface IndexBranch { letters: string; label: string; below?: readonly { letters: string; label: string }[] }
 export interface IndexLine { letters: string; label: string; branches: readonly IndexBranch[] }
@@ -65,7 +65,7 @@ export const indexStandard = {
 export const indexLines = {
   eyebrow: "04 / The index",
   title: "Twelve lines and their branches.",
-  body: "Branches are added as the work needs them. Letters that are in use do not change.",
+  body: "Version 1, set on 29 December 2026. A code that is set never changes. New branches are added as the work needs them.",
 } as const;
 
 export const INDEX_LINES: readonly IndexLine[] = [
