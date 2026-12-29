@@ -1,6 +1,6 @@
-/** Platform page copy (site map V1.2). No addresses until the Owner has confirmed them. */
+/** Platforms page copy (site map V1.2). No addresses until the Owner has confirmed them. */
 export const platformHero = {
-  eyebrow: "WEAI · PLATFORM",
+  eyebrow: "WEAI · PLATFORMS",
   headline: "Where the work reaches real communities.",
   lead:
     "One community, served again and again. Service platforms on one side, products on the " +

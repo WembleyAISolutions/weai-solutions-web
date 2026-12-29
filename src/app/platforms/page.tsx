@@ -6,10 +6,10 @@ import { MiniCards } from "@/components/MiniCards";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { SlotCards } from "@/components/SlotCards";
-import { platformAgency, platformCta, platformHero, platformPartner, platformServices, platformTrade } from "@/content/platform";
+import { platformAgency, platformCta, platformHero, platformPartner, platformServices, platformTrade } from "@/content/platforms";
 
 export const metadata: Metadata = {
-  title: "Platform — WEAI.solutions",
+  title: "Platforms — WEAI.solutions",
   description: "Service platforms, AI products and the ways to work with them.",
 };
 
