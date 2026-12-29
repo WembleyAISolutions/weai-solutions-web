@@ -1,24 +1,21 @@
 /**
- * Ops page copy (WEB-NAV-002). Ops is the signal-source line: four products, no
- * more. Blocks are ordered by weight (CoStudio · DomainOps · OpsBoard · MailOps);
- * the workflow band runs the other way, small to large, and DomainOps sits under
- * it as the precondition. Copy states pain points and direction, never mechanism.
+ * Ops page copy (site map V1.2). Three parts of equal weight: OPS.works, OpsRay,
+ * CipherRay. What OpsRay and CipherRay are is defined in their own repositories.
+ * CoStudio, OpsBot, MailOps, DomainOps and WebOps belong to OpsRay. Copy states
+ * pain points and direction, never mechanism.
  */
-
 export const opsHero = {
   eyebrow: "WEAI · OPS",
-  headline: "How work is organised and completed.",
+  headline: "The Ops layer for human and AI teams.",
   lead:
-    "Four projects for the signals every operation runs on — the platform that " +
-    "connects agents, the identity they need before going live, the board that " +
-    "supervises them, and the mailbox where most work still arrives. Each one " +
-    "answers a pain that is already here.",
-  ctaPrimary: { label: "See the four projects", href: "#costudio" },
+    "Three parts, side by side. OPS.works does the work you ask for. OpsRay connects the " +
+    "systems behind it. CipherRay checks the keys and certificates it all depends on.",
+  ctaPrimary: { label: "See the three parts", href: "#ops-works" },
   ctaSecondary: { label: "Contact", href: "/contact?from=ops" },
 } as const;
 
-/** Product ids in display order — by weight, largest first. */
-export const OPS_ORDER = ["costudio", "domainops", "opsboard", "mailops"] as const;
+/** Product ids in display order. */
+export const OPS_ORDER = ["ops-works", "opsray", "cipherray"] as const;
 
 export interface OpsBlockCopy {
   readonly id: (typeof OPS_ORDER)[number];
@@ -27,89 +24,82 @@ export interface OpsBlockCopy {
   readonly role: string;
   /** Direction: what WEAI is building here. Planned until the record says otherwise. */
   readonly direction: readonly string[];
-  /** Exits. `product`/`demo` come from the record's links; `enquire` is always present. */
+  /** Products that belong to this part: name and one sentence each. */
+  readonly parts?: readonly { readonly name: string; readonly text: string }[];
   readonly enquireLabel: string;
 }
 
 export const opsBlocks: readonly OpsBlockCopy[] = [
   {
-    id: "costudio",
+    id: "ops-works",
+    number: "01",
+    role: "Does the work",
+    direction: [
+      "Say it in your own words; Ops finds the right line among twelve",
+      "See the time and the cost before anything starts, then say yes or no",
+      "Work that matters stops and waits for you",
+      "What was done stays where you can find it again",
+    ],
+    enquireLabel: "Enquire about OPS.works",
+  },
+  {
+    id: "opsray",
     number: "02",
-    role: "Platform",
+    role: "Digital routing",
     direction: [
-      "Route one piece of work across agents and models without losing its thread",
-      "Connect agents that cannot otherwise reach each other",
-      "Keep the record of who did what, so the result is reviewable",
+      "Connect systems, models and agents that cannot reach each other today",
+      "Pass a piece of work on without losing its thread",
+      "Keep the record of where it came from and where it went",
     ],
-    enquireLabel: "Enquire about CoStudio",
+    parts: [
+      { name: "CoStudio", text: "Engineering work by several agents, with independent review and evidence." },
+      { name: "OpsBot", text: "One panel for signals, approvals waiting for a person, and status." },
+      { name: "MailOps", text: "One view across many mailboxes. Nothing is sent without approval." },
+      { name: "DomainOps", text: "Domain, DNS and certificate checks with explanations. In design." },
+      { name: "WebOps", text: "In design." },
+    ],
+    enquireLabel: "Enquire about OpsRay",
   },
   {
-    id: "domainops",
+    id: "cipherray",
     number: "03",
-    role: "Identity & deployment",
+    role: "Keys and certificates",
     direction: [
-      "Domain trading — search, suggest, register, transfer in; no bundling",
-      "DNS and name-server hosting",
-      "Certificates and mail security — SSL, SPF, DKIM, DMARC in one step",
-      "Mailbox identity assigned by role and authority, not per agent",
+      "See which certificates and keys are in use and what a coming rule means for them",
+      "Get the finding explained, with the person who can act on it",
+      "Your secrets stay with you. CipherRay holds none",
     ],
-    enquireLabel: "Enquire about DomainOps",
-  },
-  {
-    id: "opsboard",
-    number: "04",
-    role: "Supervision",
-    direction: [
-      "One board for many owners, agents and projects",
-      "Human decision points marked and kept on record",
-      "Derived views of what is in flight, grouped by line and status",
-    ],
-    enquireLabel: "Enquire about OpsBoard",
-  },
-  {
-    id: "mailops",
-    number: "05",
-    role: "Signal unit",
-    direction: [
-      "One mailbox per agent, reading from many sources",
-      "Every message becomes a structured signal with its origin attached",
-    ],
-    enquireLabel: "Enquire about MailOps",
+    enquireLabel: "Enquire about CipherRay",
   },
 ];
 
-export const opsWorkflow = {
-  eyebrow: "01 / How they fit together",
-  title: "Ordered by weight above. Signals flow the other way — small to large.",
-  body:
-    "The blocks below are arranged by how much each one carries. The flow of a " +
-    "signal is designed to run the opposite way: arriving in a mailbox, routed and " +
-    "supervised on the board, carried through on the platform. DomainOps is not a " +
-    "station on that path — it is the precondition under all of it.",
-  stations: [
-    { id: "mailops", label: "Intake · smallest unit", text: "Designed so a mailbox per agent turns incoming mail into a structured signal." },
-    { id: "opsboard", label: "Supervision", text: "Designed so the signal is routed and the human decision points are recorded." },
-    { id: "costudio", label: "Platform", text: "Designed so work can continue across agents and models and the result stays reviewable." },
+export const opsHow = {
+  eyebrow: "04 / How it works",
+  title: "From a request to a result that a person has checked.",
+  steps: [
+    { id: "ask", label: "Ask", text: "A person says what is needed, or a signal comes in." },
+    { id: "plan", label: "Plan", text: "The work is laid out in steps, with what it will take." },
+    { id: "agree", label: "Agree", text: "A person says yes before it starts." },
+    { id: "work", label: "Work", text: "The steps are carried out within that agreement." },
+    { id: "check", label: "Check", text: "The result is compared with what was asked." },
+    { id: "learn", label: "Learn", text: "What went wrong improves the next run." },
   ],
-  /** Connection status between consecutive stations. `built` only when confirmed. */
-  links: [
-    { from: "mailops", to: "opsboard", label: "signal", status: "planned" as const },
-    { from: "opsboard", to: "costudio", label: "task", status: "planned" as const },
-  ],
-  precondition: {
-    id: "domainops",
-    label: "Precondition",
-    text: "Domain, mailbox, DNS and certificates — the identity every agent must have before any signal above can exist.",
-  },
 } as const;
 
-export const opsInPractice = {
-  eyebrow: "06 / In practice",
-  title: "How work was executed.",
+export const opsWho = {
+  eyebrow: "05 / Who it is for",
+  title: "People who run things themselves.",
+  cards: [
+    { id: "founders", label: "Founders", text: "One person, many roles, and no time for another tool." },
+    { id: "owners", label: "Owner-led companies", text: "The owner decides. The routine around the decision is what takes the day." },
+    { id: "engineers", label: "Small engineering teams", text: "Several AI tools in use, and nobody who sees all of them at once." },
+  ],
 } as const;
+
+export const opsInPractice = { eyebrow: "06 / In practice", title: "How work was done." } as const;
 
 export const opsCta = {
-  title: "Want to see these four under your own workflow?",
+  title: "What takes your time every week?",
   label: "Contact",
   href: "/contact?from=ops",
 } as const;
@@ -120,7 +110,7 @@ export const opsLabels = {
   planned: "planned",
   worksNow: "Works now",
   next: "Next",
+  parts: "Belongs here",
   openProduct: "Open",
   watchDemo: "Watch demo",
-  screenshotMissing: "Screenshot follows once the product surface is confirmed.",
 } as const;

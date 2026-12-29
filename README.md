@@ -5,14 +5,14 @@ intelligence and the real economy.
 
 ## Site structure
 
-The public site has four lines — **Foundation · Ops · Workforce · Platforms** — plus
-**Contact**. This repository is the public facade only: product facts live as typed
-content records in `src/content/` (`products.ts`, `cases.ts`, `versioning.ts`) and
-pages import them rather than hard-coding product names, versions or statuses. An
-unconfirmed fact is omitted, never guessed. `/foundation` and `/contact` ship with
-WEB-NAV-001; Ops, Workforce and Platforms are forthcoming nav labels until their
-pages land. The contact form posts to `/api/contact`, which relays to the business
-inbox via `CONTACT_WEBHOOK_URL` (see `.env.example`); without it the form stays off.
+The public site has six pages — **Foundation · Capabilities · Ops · Workforce ·
+Payments · Platform** — and **Contact** as the button on the right. This repository is
+the public facade only: product facts live as typed content records in `src/content/`
+and pages import them. An unconfirmed fact is omitted, never guessed. A slot that is not
+finished is shown with its state, `in development` or `pending`, and leads to Contact.
+The **Ops guide** on every page is a signpost with fixed words; there is no model behind
+it. The contact form posts to `/api/contact`, which relays to the business inbox via
+`CONTACT_WEBHOOK_URL` (see `.env.example`); without it the form stays off.
 
 ## Stack
 

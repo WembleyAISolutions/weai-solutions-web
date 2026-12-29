@@ -4,10 +4,11 @@
  */
 export const AREAS = [
   { id: "foundation", label: "Foundation" },
+  { id: "capabilities", label: "Capabilities" },
   { id: "ops", label: "Ops" },
-  { id: "workforce", label: "Workforce / HR-AR OS" },
+  { id: "workforce", label: "Workforce / Culmina" },
   { id: "payments", label: "Payments" },
-  { id: "platforms", label: "Platforms" },
+  { id: "platforms", label: "Platform" },
   { id: "partnership", label: "Partnership or integration" },
   { id: "unsure", label: "Not sure yet" },
 ] as const;
@@ -61,3 +62,19 @@ export const contactCopy = {
 } as const;
 
 export type ContactErrorCode = keyof typeof contactCopy.errors;
+
+export const contactEngagement = {
+  eyebrow: "02 / How an engagement runs",
+  title: "Three ways to begin.",
+  cards: [
+    { id: "brownfield", label: "Change what runs today", text: "A company with its own systems and habits, improved step by step." },
+    { id: "greenfield", label: "Build it new", text: "A new product or a new line of business, started clean." },
+    { id: "outsourcing", label: "Hand over a part", text: "One piece of work that somebody else is to do reliably." },
+  ],
+} as const;
+
+export const contactCompany = {
+  eyebrow: "03 / Company",
+  title: "Wembley AI Solutions.",
+  body: "WEAI.solutions is the site of Wembley AI Solutions, in Melbourne, Australia.",
+} as const;

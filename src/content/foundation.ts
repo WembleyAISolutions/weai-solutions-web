@@ -87,7 +87,7 @@ export const pillars: readonly PillarSection[] = [
       "as acceptance, and what evidence it must leave behind. The runtime integrates " +
       "execution against that contract and returns result evidence alongside the " +
       "result. How a capability is produced is a separate lifecycle, described under " +
-      "Workforce.",
+      "Capabilities.",
     cards: [
       { id: "binding", label: "Contract binding", text: "A capability is bound to its runtime contract before it runs." },
       { id: "integration", label: "Execution integration", text: "What the capability does is integrated against the bound contract." },

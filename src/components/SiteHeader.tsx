@@ -1,5 +1,5 @@
 import { site } from "@/content/landing";
-import { FORTHCOMING_LABEL, NAV_CONTACT, NAV_ITEMS, type PageId } from "@/content/nav";
+import { FORTHCOMING_LABEL, NAV_CONTACT, NAV_ITEMS, NAV_SIGN_IN, type PageId } from "@/content/nav";
 
 type Current = PageId | "contact" | undefined;
 
@@ -20,7 +20,7 @@ export function SiteHeader({ current }: { current?: Current }) {
           </span>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
           {NAV_ITEMS.map((item) =>
             item.href ? (
               <a
@@ -49,13 +49,48 @@ export function SiteHeader({ current }: { current?: Current }) {
           )}
         </nav>
 
+        <button
+          type="button"
+          disabled
+          title={NAV_SIGN_IN.note}
+          className="ml-auto hidden cursor-default whitespace-nowrap px-3 py-2 text-sm text-ink-soft lg:ml-0 lg:block"
+        >
+          {NAV_SIGN_IN.label}
+          <span className="sr-only"> ({NAV_SIGN_IN.note})</span>
+        </button>
+
         <a
           href={NAV_CONTACT.href}
           aria-current={current === "contact" ? "page" : undefined}
-          className="hidden whitespace-nowrap rounded-full border border-line-strong bg-ink px-4 py-2 text-sm font-medium text-paper transition-opacity hover:opacity-90 sm:inline-flex"
+          className="ml-auto mr-3 inline-flex whitespace-nowrap rounded-full border border-line-strong bg-ink px-4 py-2 text-sm font-medium text-paper transition-opacity hover:opacity-90 lg:ml-0 lg:mr-0"
         >
           {NAV_CONTACT.label}
         </a>
+
+        <details className="group lg:hidden">
+          <summary className="flex h-11 cursor-pointer list-none items-center rounded-full border border-line-strong px-4 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
+            Menu
+          </summary>
+          <nav aria-label="Menu" className="absolute inset-x-0 top-16 border-b border-line bg-paper px-6 py-3">
+            {NAV_ITEMS.map((item) =>
+              item.href ? (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  aria-current={current === item.id ? "page" : undefined}
+                  className={"flex min-h-11 items-center text-base " + (current === item.id ? "font-medium text-ink" : "text-ink-soft")}
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <span key={item.id} aria-disabled="true" className="flex min-h-11 items-center gap-2 text-base text-ink-faint">
+                  {item.label}
+                  <span className="text-xs">{FORTHCOMING_LABEL}</span>
+                </span>
+              ),
+            )}
+          </nav>
+        </details>
       </div>
     </header>
   );
