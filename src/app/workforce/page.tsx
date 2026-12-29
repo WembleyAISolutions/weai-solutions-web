@@ -12,7 +12,6 @@ import {
   workforceEntry,
   workforceHero,
   workforceInPractice,
-  workforceProduction,
   workforceProgress,
   workforcePurpose,
   workforceScenarios,
@@ -22,8 +21,7 @@ import {
 export const metadata: Metadata = {
   title: "Workforce — WEAI.solutions",
   description:
-    "HR-AR OS, WEAI's workforce platform: enterprises bring problems, roles and budgets; " +
-    "people, teams and AI bring verifiable supply. Matching, delivery and evidence in one place.",
+    "Culmina: people and AI working together on real projects. HR, AIR and capability in one place.",
 };
 
 export default function WorkforcePage() {
@@ -44,7 +42,7 @@ export default function WorkforcePage() {
               {workforceHero.eyebrow}
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <p className="display text-2xl text-ink sm:text-3xl">{product?.name ?? "HR-AR OS"}</p>
+              <p className="display text-2xl text-ink sm:text-3xl">{product?.name ?? "Culmina"}</p>
               <VersionBadge version={product?.version} />
             </div>
             <h1 className="t-display mt-5 max-w-4xl text-balance text-ink">{workforceHero.headline}</h1>
@@ -91,7 +89,7 @@ export default function WorkforcePage() {
           </div>
         </section>
 
-        {/* 02 Capability supply */}
+        {/* 02 Three resource lines */}
         <section id="supply" className="border-b border-line bg-band">
           <div className="shell section">
             <p className="eyebrow">{workforceSupply.eyebrow}</p>
@@ -100,6 +98,9 @@ export default function WorkforcePage() {
               {workforceSupply.body}
             </p>
             <MiniCards cards={workforceSupply.cards} />
+            <a href={workforceSupply.link.href} className="mt-8 inline-block text-sm font-medium text-accent hover:opacity-80">
+              {workforceSupply.link.label} <span aria-hidden>→</span>
+            </a>
           </div>
         </section>
 
@@ -144,29 +145,7 @@ export default function WorkforcePage() {
           </div>
         </section>
 
-        {/* 04 Production support */}
-        <section id="production" className="border-b border-line">
-          <div className="shell section">
-            <p className="eyebrow">{workforceProduction.eyebrow}</p>
-            <h2 className="t-h2 mt-5 max-w-3xl text-balance text-ink">{workforceProduction.title}</h2>
-            <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink-soft">
-              {workforceProduction.body}
-            </p>
-            <ol className="dot-texture mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-5">
-              {workforceProduction.steps.map((s, i) => (
-                <li key={s.id} className="bg-paper-raised p-5">
-                  <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-accent">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <p className="mt-3 font-semibold text-ink">{s.label}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* 05 Progress and outcomes */}
+        {/* 04 Progress and outcomes */}
         <section id="progress" className="border-b border-line bg-band">
           <div className="shell section">
             <p className="eyebrow">{workforceProgress.eyebrow}</p>
@@ -222,7 +201,7 @@ export default function WorkforcePage() {
           </div>
         </section>
 
-        {/* 06 Platform entry */}
+        {/* 05 Platform entry */}
         <section id="entry" className="border-b border-line">
           <div className="shell section">
             <p className="eyebrow">{workforceEntry.eyebrow}</p>
@@ -254,7 +233,7 @@ export default function WorkforcePage() {
           </div>
         </section>
 
-        {/* 07 In practice — omitted entirely when no supported case exists */}
+        {/* 06 In practice — omitted entirely when no supported case exists */}
         {practiceCase ? (
           <section id="in-practice" className="border-b border-line bg-band">
             <div className="shell section">

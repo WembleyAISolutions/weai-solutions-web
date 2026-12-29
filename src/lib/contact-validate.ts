@@ -39,17 +39,7 @@ const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/;
 export function resolveAbout(from?: string, product?: string): { about?: string; area?: AreaId } {
   const p = getProduct(product);
   if (p) {
-    const area: AreaId | undefined =
-      p.line === "ops"
-        ? "ops"
-        : p.line === "workforce"
-          ? "workforce"
-          : p.line === "payments"
-            ? "payments"
-            : p.line === "platforms"
-              ? "platforms"
-              : "foundation";
-    return { about: p.name, area };
+    return { about: p.name, area: p.line };
   }
   if (isPageId(from)) return { about: PAGE_NAMES[from], area: from };
   return {};

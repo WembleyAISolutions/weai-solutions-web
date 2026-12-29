@@ -1,10 +1,10 @@
 import { footer, site } from "@/content/landing";
 import {
   FORTHCOMING_LABEL,
-  FORTHCOMING_NOTE,
   GITHUB_ORG,
   NAV_CONTACT,
   NAV_ITEMS,
+  NAV_SIGN_IN,
   type PageId,
 } from "@/content/nav";
 
@@ -70,7 +70,9 @@ export function SiteFooter({ current }: { current?: Current }) {
                 {GITHUB_ORG.label}
               </a>
             </nav>
-            <p className="mt-3 text-xs text-ink-faint">{FORTHCOMING_NOTE}</p>
+            <p className="mt-3 text-xs text-ink-soft">
+              {NAV_SIGN_IN.label}: {NAV_SIGN_IN.note}
+            </p>
           </div>
         </div>
 

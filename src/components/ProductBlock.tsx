@@ -111,7 +111,7 @@ export function ProductBlock({
   );
 
   return (
-    <section id={product.id} className={"border-b border-line" + (band ? " bg-band" : "")}>
+    <section id={product.id} className={"scroll-mt-16 border-b border-line" + (band ? " bg-band" : "")}>
       <div className="shell section">
         <p className="eyebrow flex items-center gap-3">
           <span>
@@ -175,6 +175,19 @@ function Direction({
           ))}
         </ul>
       </div>
+      {copy.parts ? (
+        <div className="mt-8 border-t border-line pt-6">
+          <p className="eyebrow">{opsLabels.parts}</p>
+          <dl className="mt-4 space-y-3">
+            {copy.parts.map((p) => (
+              <div key={p.name} className="sm:grid sm:grid-cols-[7rem_1fr] sm:gap-4">
+                <dt className="text-sm font-semibold text-ink">{p.name}</dt>
+                <dd className="text-sm leading-relaxed text-ink-soft">{p.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ) : null}
     </div>
   );
 }

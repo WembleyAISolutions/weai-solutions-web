@@ -1,22 +1,20 @@
 /**
  * Workforce page copy (WEB-NAV-003). The Workforce page is the product page of
- * HR-AR OS, WEAI's core workforce platform. Six parts: Purpose · Capability supply ·
- * Roles and work scenarios · Production support · Progress and outcomes · Platform
- * entry. Copy follows the public-copy rules: pain points and direction, nothing
+ * Culmina. Parts: Purpose · Three resource lines · Roles and work scenarios · Progress
+ * and outcomes · Platform entry. How capability is made stands on /capabilities. Copy follows the public-copy rules: pain points and direction, nothing
  * claimed as running unless confirmed in the product record.
  */
 
 export const workforceHero = {
   eyebrow: "WEAI · WORKFORCE",
-  productId: "hr-ar-os",
+  productId: "culmina",
   headline: "People and AI, matched to the work that actually needs doing.",
   lead:
-    "HR-AR OS is WEAI's workforce platform. Enterprises bring problems, roles and " +
-    "budgets. People, teams and AI capability bring verifiable supply. The platform " +
-    "connects the two — clarifying the need, matching proactively, and recording " +
-    "what was delivered and paid for.",
+    "Culmina is where a project comes in and a team is put together for it: people, AI, " +
+    "or both. Digital work meets the physical world as it is, and real problems get " +
+    "solved together.",
   ctaPrimary: { label: "How it works", href: "#purpose" },
-  ctaSecondary: { label: "Contact", href: "/contact?from=workforce&product=hr-ar-os" },
+  ctaSecondary: { label: "Contact", href: "/contact?from=workforce&product=culmina" },
 } as const;
 
 export const workforcePurpose = {
@@ -24,7 +22,7 @@ export const workforcePurpose = {
   title: "Capacity without headcount; roles without losing accountability.",
   body:
     "Most organisations now have more work than people and more AI than they know " +
-    "how to assign. HR-AR OS treats the unit of value as the capability to complete " +
+    "how to assign. Culmina treats the unit of value as the capability to complete " +
     "work — a person, a team, a human-AI combination — and keeps a named human " +
     "responsible for every outcome. It is not an HR suite and not an agent runtime.",
   entries: [
@@ -48,23 +46,23 @@ export const workforcePurpose = {
 } as const;
 
 export const workforceSupply = {
-  eyebrow: "02 / Capability supply",
-  title: "Professional people, agents, skills and usable workflows — with evidence attached.",
+  eyebrow: "02 / Three resource lines",
+  title: "From HR to AIR, with capability added.",
   body:
-    "Supply is only useful if a buyer can trust it. Self-reported claims, uploaded " +
-    "material and independently confirmed evidence are kept apart, and a person " +
-    "confirms anything before it is shown outside. Nothing is scraped, nothing is " +
-    "resold, and buying a course is never a condition of being seen.",
+    "Staffing used to mean finding people. A project now needs three things at once, and " +
+    "each has to be trusted for different reasons. Claims, uploaded material and confirmed " +
+    "evidence are kept apart, and a person confirms anything before it is shown outside.",
   cards: [
-    { id: "people", label: "People and teams", text: "Identity, experience, work preferences, samples, time zone and language — confirmed by the person." },
-    { id: "ai", label: "AI and human-AI services", text: "An AI offering always has an identified human operator. Technical autonomy and commercial responsibility stay separate." },
-    { id: "matching", label: "Proactive matching", text: "A confirmed need is matched to three to five suitable options; gaps are disclosed, never padded." },
+    { id: "hr", label: "HR — people and teams", text: "Roles, verification, hiring and development. What is shown is confirmed by the person." },
+    { id: "air", label: "AIR — AI resources", text: "What an AI may do, who assigns it, and which named person answers for it." },
+    { id: "sources", label: "Capability sources", text: "Checked capabilities, usable workflows and role packs, drawn from one supply." },
   ],
+  link: { label: "How capability is made", href: "/capabilities" },
 } as const;
 
 export const workforceScenarios = {
   eyebrow: "03 / Roles and work scenarios",
-  title: "Three ways work gets done through the platform.",
+  title: "A project comes in. The right team takes it on.",
   paths: [
     {
       id: "hiring",
@@ -92,27 +90,9 @@ export const workforceScenarios = {
   ],
 } as const;
 
-export const workforceProduction = {
-  eyebrow: "04 / Production support",
-  title: "How a capability is produced, validated, packaged and improved.",
-  body:
-    "Behind the marketplace sit two internal functions. The Capability Factory " +
-    "turns a real, repeated workflow into a reusable capability with a written " +
-    "scope and acceptance criteria. ProductOps turns validated capabilities into " +
-    "something a buyer can actually purchase. Neither extracts a person's or a " +
-    "client's knowledge without consent, and neither appears in the buyer's journey.",
-  steps: [
-    { id: "observe", label: "Observe", text: "A workflow that recurs in real work." },
-    { id: "write", label: "Write", text: "Scope, conditions, exceptions and acceptance, in text." },
-    { id: "validate", label: "Validate", text: "Run under supervision; keep the evidence." },
-    { id: "package", label: "Package", text: "A purchasable capability with a named responsible party." },
-    { id: "improve", label: "Improve", text: "Feed delivery records back into the next revision." },
-  ],
-} as const;
-
 export const workforceProgress = {
-  eyebrow: "05 / Progress and outcomes",
-  title: "Where HR-AR OS stands.",
+  eyebrow: "04 / Progress and outcomes",
+  title: "Where Culmina stands.",
   direction: [
     { version: "1.0", text: "Enterprises bring problems, roles and budgets; the platform organises diagnosis, hiring or human-AI projects and records delivery and charging." },
     { version: "1.5", text: "Participants build capability through work: personally controlled methods, knowledge, AI configuration and portable evidence." },
@@ -129,18 +109,18 @@ export const workforceProgress = {
 } as const;
 
 export const workforceEntry = {
-  eyebrow: "06 / Platform entry",
-  title: "Accounts, matching and delivery live inside HR-AR OS — not on this site.",
+  eyebrow: "05 / Platform entry",
+  title: "Accounts, matching and delivery live inside Culmina — not on this site.",
   body:
     "This page explains the platform. When the platform destination is open, the " +
     "button below leads straight to it. Until then, the route in is a conversation.",
-  enterLabel: "Open HR-AR OS",
-  contactLabel: "Talk to us about HR-AR OS",
-  contactHref: "/contact?from=workforce&product=hr-ar-os",
+  enterLabel: "Open Culmina",
+  contactLabel: "Talk to us about Culmina",
+  contactHref: "/contact?from=workforce&product=culmina",
 } as const;
 
 export const workforceInPractice = {
-  eyebrow: "07 / In practice",
+  eyebrow: "06 / In practice",
   title: "How capability was assigned and used.",
 } as const;
 

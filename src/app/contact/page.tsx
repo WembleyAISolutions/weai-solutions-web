@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ContactForm } from "@/components/ContactForm";
-import { contactCopy } from "@/content/contact";
+import { MiniCards } from "@/components/MiniCards";
+import { Section } from "@/components/Section";
+import { contactCompany, contactCopy, contactEngagement } from "@/content/contact";
 import { resolveAbout } from "@/lib/contact-validate";
 import { contactWebhookUrl } from "@/lib/contact-config";
 
 export const metadata: Metadata = {
   title: "Contact — WEAI.solutions",
-  description: "Contact WEAI.solutions about the Foundation, Ops, Workforce or Platforms.",
+  description: "Contact WEAI.solutions about Foundation, Capabilities, Ops, Workforce, Payments or Platform.",
 };
 
 // The form is enabled only when the receiving route is configured (A5).
@@ -55,6 +57,11 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             </div>
           </div>
         </section>
+
+        <Section id="engagement" band eyebrow={contactEngagement.eyebrow} title={contactEngagement.title}>
+          <MiniCards cards={contactEngagement.cards} />
+        </Section>
+        <Section id="company" {...contactCompany} />
       </main>
       <SiteFooter current="contact" />
     </>

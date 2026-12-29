@@ -4,7 +4,7 @@
  * Rules (WEB-NAV-001 A3): unknown scalars are omitted; unknown lists are `[]`;
  * links are optional; never the string `TODO`. An unconfirmed `version` is omitted
  * and therefore not rendered. Ownership after the baseline: Ops owns the `ops`
- * records, Workforce owns `hr-ar-os`, Platforms owns the `platforms` records.
+ * records, Workforce owns `culmina`, Platforms owns the `platforms` records.
  * The record *types* have one implementation owner; page agents edit records only.
  *
  * `purpose` is filled only where existing public copy supports it; otherwise it is
@@ -14,7 +14,7 @@ export type Line = "foundation" | "ops" | "workforce" | "payments" | "platforms"
 
 export interface Product {
   id: string;
-  name: string; // public name, e.g. 'HR-AR OS'
+  name: string; // public name, e.g. 'Culmina'
   line: Line;
   group?: string; // Platforms: industry / application domain
   purpose: string;
@@ -32,75 +32,56 @@ export const PRODUCTS: readonly Product[] = [
   // Foundation-level record — exists for the version badge only.
   { id: "security-shield", name: "Security Shield", line: "foundation", purpose: "", worksNow: [] },
 
-  // Ops — ordered by weight (WEB-NAV-002): CoStudio · DomainOps · OpsBoard · MailOps.
-  // Copy states the pain point and the direction, not the mechanism. No versions
-  // are confirmed; `worksNow` stays empty until the Owner confirms each item.
+  // Ops — three parts (site map V1.2). CoStudio, OpsBot, MailOps, DomainOps and
+  // WebOps belong to OpsRay and are listed there. No versions are confirmed;
+  // `worksNow` stays empty until the Owner confirms each item.
   {
-    id: "costudio",
-    name: "CoStudio",
+    id: "ops-works",
+    name: "OPS.works",
     line: "ops",
     purpose:
-      "The platform layer of Ops: designed as a router and connector between agents " +
-      "and between models, so a piece of work survives the switch from one to the next.",
-    intendedUser: "Teams running more than one agent, or one agent across more than one model.",
+      "One place to say what you need. It is designed to find the right line, ask before " +
+      "it starts, and bring back finished work.",
+    intendedUser: "Anyone who runs a household, a shop or a company largely alone.",
     problem:
-      "Agents from the same vendor cannot talk to each other. Switching models loses " +
-      "context, invites hallucination, runs out of memory and drags conversations past " +
-      "their useful length. Projects stall in the gaps between tools.",
+      "Every tool wants to be learned. Every small job begins with finding out where to do " +
+      "it, and at the end nobody remembers what was done.",
     worksNow: [],
   },
   {
-    id: "domainops",
-    name: "DomainOps",
+    id: "opsray",
+    name: "OpsRay",
     line: "ops",
     purpose:
-      "The identity layer an agent needs before it goes live — domain, mailbox, DNS, " +
-      "certificates — designed so they can be chosen, bought, configured and migrated " +
-      "in one place.",
-    intendedUser: "Anyone putting an agent, a product or a company online.",
+      "The digital routing: connections between systems, mailboxes, domains and agents, so " +
+      "that work reaches the place where it is done.",
+    intendedUser: "Teams that use several AI tools and systems side by side.",
     problem:
-      "Hundreds of suffixes; the obvious name is taken or priced for speculation; " +
-      "registrars bundle services nobody asked for and bill mailboxes per head. " +
-      "The right combination (weai.solutions + weai.au; StoryOne → .life) takes " +
-      "judgement most people do not have time for.",
+      "Tools do not talk to each other. People carry work from one window to the next, and " +
+      "the thread is lost on the way.",
     worksNow: [],
   },
   {
-    id: "opsboard",
-    name: "OpsBoard",
+    id: "cipherray",
+    name: "CipherRay",
     line: "ops",
     purpose:
-      "The supervision board: designed to put many owners, many agents and many " +
-      "projects on one surface, with the human decision points on record.",
-    intendedUser: "Owners and operators who need to see everything in flight without opening every tool.",
+      "Read-only checks on the certificates and keys a business relies on: what was observed, " +
+      "what needs to change, and who can act.",
+    intendedUser: "Companies whose websites and systems depend on certificates and keys.",
     problem:
-      "Work spread across agents and projects has no single place where a person can " +
-      "see what is waiting on them, what has been decided, and what moved on without " +
-      "them.",
-    worksNow: [],
-  },
-  {
-    id: "mailops",
-    name: "MailOps",
-    line: "ops",
-    purpose:
-      "The smallest unit of signal: designed as one mailbox per agent, pulling from " +
-      "many sources and handing on a structured signal with its origin attached.",
-    intendedUser: "Any agent that has to read and act on email.",
-    problem:
-      "Email is still where most work arrives, and it arrives unstructured. An agent " +
-      "that reads it directly has no record of what came in, from where, or why it " +
-      "acted.",
+      "Certificates end without warning. Rules for keys change, and nobody knows which of " +
+      "their own are affected.",
     worksNow: [],
   },
 
   // Workforce
   {
-    id: "hr-ar-os",
-    name: "HR-AR OS",
+    id: "culmina",
+    name: "Culmina",
     line: "workforce",
     purpose:
-      "WEAI's workforce platform: enterprises bring problems, roles and budgets; " +
+      "The platform where people and AI take on projects together: enterprises bring problems, roles and budgets; " +
       "people, teams and AI capability bring verifiable supply. The platform connects " +
       "demand clarification, proactive matching, advisory work, hiring, project " +
       "delivery and continuing capability development.",
@@ -131,7 +112,8 @@ export const PRODUCTS: readonly Product[] = [
   { id: "acapro", name: "ACAPRO", line: "platforms", purpose: "", worksNow: [] },
   { id: "storyone", name: "StoryOne", line: "platforms", purpose: "", worksNow: [] },
   { id: "agencyone", name: "AgencyOne", line: "platforms", purpose: "", worksNow: [] },
-  { id: "skilltok", name: "Skilltok", line: "platforms", purpose: "", worksNow: [] },
+  { id: "skilltok", name: "SkillTok", line: "platforms", purpose: "", worksNow: [] },
+  { id: "gocellar", name: "GoCellar", line: "platforms", purpose: "", worksNow: [] },
   { id: "godeliveryone", name: "GoDeliveryOne", line: "platforms", purpose: "", worksNow: [] },
   { id: "askposs", name: "AskPOSS", line: "platforms", purpose: "", worksNow: [] },
   { id: "cleansupply", name: "CleanSupply", line: "platforms", purpose: "", worksNow: [] },

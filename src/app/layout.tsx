@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { hero, site } from "@/content/landing";
+import { OpsGuide } from "@/components/OpsGuide";
 
 export const metadata: Metadata = {
   title: `${site.wordmark} — ${hero.headline}`,
@@ -19,7 +20,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <OpsGuide />
+      </body>
     </html>
   );
 }
