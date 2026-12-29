@@ -11,8 +11,8 @@ the public facade only: product facts live as typed content records in `src/cont
 and pages import them. An unconfirmed fact is omitted, never guessed. A slot that is not
 finished is shown with its state, `in development` or `pending`, and leads to Contact.
 The **Ops guide** on every page is a signpost with fixed words; there is no model behind
-it. The contact form posts to `/api/contact`, which relays to the business inbox via
-`CONTACT_WEBHOOK_URL` (see `.env.example`); without it the form stays off.
+it. `/contact` keeps the place for a conversation with Ops. The former form is not shown;
+its route `/api/contact` and `CONTACT_WEBHOOK_URL` stay until the Owner decides.
 
 ## Stack
 

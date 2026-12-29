@@ -1,60 +1,45 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ContactForm } from "@/components/ContactForm";
 import { MiniCards } from "@/components/MiniCards";
 import { Section } from "@/components/Section";
-import { contactCompany, contactCopy, contactEngagement } from "@/content/contact";
+import { StatusTag } from "@/components/StatusTag";
+import { StepList } from "@/components/StepList";
+import { contactCompany, contactEngagement, contactOps } from "@/content/contact";
 import { resolveAbout } from "@/lib/contact-validate";
-import { contactWebhookUrl } from "@/lib/contact-config";
 
 export const metadata: Metadata = {
   title: "Contact — WEAI.solutions",
-  description: "Contact WEAI.solutions about Foundation, Capabilities, Ops, Workforce, Payments or Platform.",
+  description: "Contact at WEAI.solutions is to be a conversation with Ops. In development.",
 };
-
-// The form is enabled only when the receiving route is configured (A5).
-export const dynamic = "force-dynamic";
 
 type Search = Record<string, string | string[] | undefined>;
 
-function first(v: string | string[] | undefined): string | undefined {
-  return Array.isArray(v) ? v[0] : v;
-}
+const first = (v: string | string[] | undefined): string | undefined => (Array.isArray(v) ? v[0] : v);
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
-  const { about, area } = resolveAbout(first(sp.from), first(sp.product));
-  const enabled = Boolean(contactWebhookUrl());
+  const { about } = resolveAbout(first(sp.from), first(sp.product));
 
   return (
     <>
       <SiteHeader current="contact" />
       <main>
         <section className="border-b border-line">
-          <div className="section mx-auto max-w-3xl px-6">
+          <div className="shell section">
             <p className="eyebrow mb-7 flex items-center gap-3">
               <span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
-              {contactCopy.eyebrow}
+              {contactOps.eyebrow}
+              <StatusTag status="in development" />
             </p>
-            <h1 className="t-h2 text-balance text-ink">{contactCopy.title}</h1>
-            <p className="mt-6 text-pretty text-lg leading-relaxed text-ink-soft">{contactCopy.lead}</p>
-
-            <div className="mt-10">
-              {enabled ? (
-                <ContactForm about={about} initialArea={area} />
-              ) : (
-                <div className="rounded-2xl border border-line bg-paper-raised p-6 sm:p-8">
-                  {about ? (
-                    <p className="mb-4 text-sm text-ink-soft">
-                      <span className="eyebrow">{contactCopy.enquiryAbout} </span>
-                      <span className="font-medium text-ink">{about}</span>
-                    </p>
-                  ) : null}
-                  <p className="text-sm leading-relaxed text-ink-soft">{contactCopy.notEnabled}</p>
-                </div>
-              )}
-            </div>
+            <h1 className="t-h2 max-w-3xl text-balance text-ink">{contactOps.title}</h1>
+            <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink-soft">{contactOps.lead}</p>
+            {about ? (
+              <p className="mt-6 text-sm text-ink-soft">
+                {contactOps.about}: <span className="font-medium text-ink">{about}</span>
+              </p>
+            ) : null}
+            <StepList steps={contactOps.steps} columns="lg:grid-cols-3" />
           </div>
         </section>
 

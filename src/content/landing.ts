@@ -12,7 +12,6 @@ export const site = {
   name: "WEAI",
   wordmark: "WEAI.solutions",
   /** Short system descriptor used in header/footer. */
-  systemLabel: "Capability Systems",
 } as const;
 
 export const hero = {

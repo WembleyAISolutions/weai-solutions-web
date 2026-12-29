@@ -20,7 +20,6 @@ export function SiteFooter({ current }: { current?: Current }) {
               <span className="display text-lg font-semibold text-ink">
                 {site.wordmark}
               </span>
-              <span className="system-label">{site.systemLabel}</span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">
               {footer.tagline}

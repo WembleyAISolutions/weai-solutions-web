@@ -15,9 +15,6 @@ export function SiteHeader({ current }: { current?: Current }) {
           <span className="display text-lg font-semibold tracking-tight text-ink">
             {site.wordmark}
           </span>
-          <span className="system-label hidden sm:inline">
-            {site.systemLabel}
-          </span>
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
