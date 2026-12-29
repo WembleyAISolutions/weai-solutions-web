@@ -6,7 +6,7 @@ intelligence and the real economy.
 ## Site structure
 
 The public site has six pages — **Foundation · Capabilities · Ops · Workforce ·
-Payments · Platform** — and **Contact** as the button on the right. This repository is
+Payments · Platforms** — and **Contact** as the button on the right. This repository is
 the public facade only: product facts live as typed content records in `src/content/`
 and pages import them. An unconfirmed fact is omitted, never guessed. A slot that is not
 finished is shown with its state, `in development` or `pending`, and leads to Contact.

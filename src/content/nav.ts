@@ -1,6 +1,6 @@
 /**
  * Site navigation (site map V1.2). Top-level pages are Foundation · Capabilities · Ops ·
- * Workforce · Payments · Platform. Contact is the button on the right. Pages that have not shipped yet are rendered
+ * Workforce · Payments · Platforms. Contact is the button on the right. Pages that have not shipped yet are rendered
  * as forthcoming, non-link labels — never as placeholder routes.
  */
 export type PageId = "foundation" | "capabilities" | "ops" | "workforce" | "payments" | "platforms";
@@ -18,7 +18,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { id: "ops", label: "Ops", href: "/ops" },
   { id: "workforce", label: "Workforce", href: "/workforce" },
   { id: "payments", label: "Payments", href: "/payments" },
-  { id: "platforms", label: "Platform", href: "/platform" },
+  { id: "platforms", label: "Platforms", href: "/platforms" },
 ] as const;
 
 export const NAV_CONTACT = { id: "contact", label: "Contact", href: "/contact" } as const;
@@ -40,7 +40,7 @@ export const PAGE_NAMES: Record<PageId, string> = {
   ops: "Ops",
   workforce: "Workforce",
   payments: "Payments",
-  platforms: "Platform",
+  platforms: "Platforms",
 };
 
 export function isPageId(value: string | undefined): value is PageId {

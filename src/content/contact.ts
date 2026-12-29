@@ -8,7 +8,7 @@ export const AREAS = [
   { id: "ops", label: "Ops" },
   { id: "workforce", label: "Workforce / Culmina" },
   { id: "payments", label: "Payments" },
-  { id: "platforms", label: "Platform" },
+  { id: "platforms", label: "Platforms" },
   { id: "partnership", label: "Partnership or integration" },
   { id: "unsure", label: "Not sure yet" },
 ] as const;
