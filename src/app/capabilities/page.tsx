@@ -47,6 +47,9 @@ export default function CapabilitiesPage() {
               <li key={l} className="card px-5 py-4 font-medium text-ink">{l}</li>
             ))}
           </ul>
+          <a href={capabilitiesAxes.link.href} className="mt-6 inline-flex min-h-11 items-center text-sm font-medium text-accent hover:opacity-80">
+            {capabilitiesAxes.link.label} <span aria-hidden className="ml-1">→</span>
+          </a>
         </Section>
 
         <Section id="out" eyebrow={capabilitiesOut.eyebrow} title={capabilitiesOut.title}>

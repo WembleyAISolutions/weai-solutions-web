@@ -42,6 +42,7 @@ export const capabilitiesAxes = {
   body: "Ops is the main axis. Around it stand twelve lines, and each of them runs the same way, from SOP to skill.",
   main: "Ops",
   mainText: "The main axis. It calls the skill that a job needs.",
+  link: { label: "Open the Capability Index", href: "/capability-index" },
   lines: ["Finance", "Property", "Health", "Pets", "Education", "Business", "People", "Travel", "Shopping", "Food", "Media", "Legal"],
 } as const;
 
