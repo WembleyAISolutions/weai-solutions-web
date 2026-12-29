@@ -17,5 +17,5 @@ export const guide = {
     { page: "payments", ask: "How do you deal with payments?" },
     { page: "platforms", ask: "Which platforms are there?" },
   ] satisfies readonly { page: PageId; ask: string }[],
-  contact: { label: "Write to us", href: "/contact" },
+  contact: { label: "Contact", href: "/contact" },
 } as const;

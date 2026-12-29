@@ -63,6 +63,21 @@ export const contactCopy = {
 
 export type ContactErrorCode = keyof typeof contactCopy.errors;
 
+/** Contact is to be a conversation with Ops, not a form. Until it can talk, the page keeps the place and says so. */
+export const contactOps = {
+  eyebrow: "WEAI · CONTACT",
+  title: "You will talk to Ops here.",
+  lead:
+    "Not a form that disappears into a mailbox. Say what you want to do, and Ops is to find out " +
+    "what it takes, show you how it works and lead you to the right agreement or order.",
+  about: "You came from",
+  steps: [
+    { id: "say", label: "Say what you need", text: "In your own words, whatever the business." },
+    { id: "understand", label: "Ops makes it clear", text: "It asks what is missing and explains how such work is done." },
+    { id: "lead", label: "It shows the way", text: "To the right agreement, and to an order that you confirm yourself." },
+  ],
+} as const;
+
 export const contactEngagement = {
   eyebrow: "02 / How an engagement runs",
   title: "Three ways to begin.",
