@@ -35,7 +35,7 @@ export const platformTrade = {
 export const platformAgency = {
   eyebrow: "03 / AgencyOne",
   title: "One sign-in for professionals.",
-  body: "Professionals who work with several platforms are to sign in once, at AgencyOne. The sign-in at the top of this page opens when it is ready.",
+  body: "Professionals who work with several platforms are to sign in once, at AgencyOne. The sign-in opens when it is ready.",
 } as const;
 
 export const platformPartner = {
